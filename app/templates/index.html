@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>局域网聊天工具</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div class="container">
+        <div id="login-screen" class="screen">
+            <div class="login-box">
+                <h1>局域网聊天工具</h1>
+                <div class="form-group">
+                    <label>您的ID: <span id="user-id"></span></label>
+                </div>
+                <div class="form-group">
+                    <label for="nickname">自定义昵称 (可选):</label>
+                    <input type="text" id="nickname" placeholder="留空使用默认ID">
+                </div>
+                <button id="enter-btn" class="btn primary">进入</button>
+            </div>
+        </div>
+
+        <div id="lobby-screen" class="screen hidden">
+            <div class="lobby-header">
+                <h2>聊天室大厅</h2>
+                <div class="user-info">
+                    <span>欢迎, </span>
+                    <span id="lobby-username"></span>
+                </div>
+            </div>
+            <div class="lobby-content">
+                <div class="create-room-section">
+                    <h3>创建聊天室</h3>
+                    <div class="form-group inline">
+                        <input type="text" id="room-name" placeholder="聊天室名称 (可选)">
+                        <button id="create-room-btn" class="btn primary">创建</button>
+                    </div>
+                </div>
+                <div class="join-room-section">
+                    <h3>加入聊天室</h3>
+                    <div class="form-group inline">
+                        <input type="text" id="room-id-input" placeholder="输入房间ID">
+                        <button id="join-room-btn" class="btn secondary">加入</button>
+                    </div>
+                </div>
+                <div class="rooms-section">
+                    <h3>已有聊天室</h3>
+                    <div id="rooms-list" class="rooms-list"></div>
+                </div>
+            </div>
+        </div>
+
+        <div id="chat-screen" class="screen hidden">
+            <div class="chat-header">
+                <button id="back-btn" class="btn small">← 返回大厅</button>
+                <div class="room-info">
+                    <span id="chat-room-name"></span>
+                    <span id="chat-room-id"></span>
+                </div>
+                <div class="users-count">
+                    在线: <span id="online-count">0</span>
+                </div>
+            </div>
+            <div class="chat-content">
+                <div id="messages" class="messages"></div>
+            </div>
+            <div class="chat-input-area">
+                <div class="file-upload-wrapper">
+                    <label for="file-input" class="file-label">📎</label>
+                    <input type="file" id="file-input" class="file-input">
+                </div>
+                <input type="text" id="message-input" placeholder="输入消息...">
+                <button id="send-btn" class="btn primary">发送</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/js/socket.io.min.js"></script>
+    <script src="/static/js/main.js"></script>
+</body>
+</html>
